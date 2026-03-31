@@ -41,7 +41,7 @@ const waitForWindowLogined = (windowId: number) => {
         }
       },
       {
-        urls: [],
+        urls: [`${SERVER_URLS.DASHBOARD}*`, `${SERVER_URLS.LOGIN}*`],
         windowId,
       },
     );
@@ -82,10 +82,11 @@ export async function createUserActionListener(
           };
           await storage.update(STORAGE_KEYS.CURRENT_ACCOUNT, newValue);
           callback(newValue);
+        } else {
+          callback(null);
         }
-        callback(null);
       } catch (error) {
-        callback(error);
+        callback(null);
       }
       break;
     }
